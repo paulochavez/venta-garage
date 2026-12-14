@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venta de Garage</title>
+<meta name="claude:search" content="Venta de Garage: catálogo moderno de cosas de casa a la venta, en cuadrícula de tarjetas con foto grande, precio y nombre, como una app de compraventa. Los compradores buscan, filtran por categoría y escriben por WhatsApp con un botón siempre visible. Fondo blanco y gris claro con un solo color de acento en los botones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#121212);--card:light-dark(#ffffff,#1d1d1d);--ink:light-dark(#1f2328,#f2f2f2);--mute:light-dark(#646a73,#a8adb4);--line:light-dark(#e8e8e5,#2c2c2c);--soft:light-dark(#efefec,#262626);--acc:light-dark(#ff5a3d,#ff7a62);--onacc:light-dark(#fff,#1f0b05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.in,main{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px}
+.btn:disabled{opacity:.5}
+#adm{background:var(--card);border-bottom:1px solid var(--line);font-size:15px}
+#adm .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:10px}
+#adm b{margin-right:auto;color:var(--mute);font-weight:600}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.hero{padding-block:clamp(20px,4vw,40px) clamp(22px,4vw,36px)}
+h1{font-size:clamp(32px,5.5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{margin:10px 0 0;color:var(--mute);white-space:pre-line;max-width:40em}
+.hl{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.hl span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:600;font-size:16px}
+.upd{color:var(--mute);font-size:15px}
+.wa{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+.bar input{flex:1 1 220px;min-height:50px;border:1px solid var(--line);border-radius:999px;padding:0 20px;background:var(--card);font-size:17px}
+.bar select{min-height:50px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--card);font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.count{color:var(--mute);font-size:16px;margin:10px 0 14px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+@media(max-width:560px){ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+li{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);display:flex;flex-direction:column}
+.it{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;padding:0;border:0;background:none;text-align:left;flex:1}
+.th{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--soft);color:var(--mute)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tx{display:block;padding:12px 14px 14px}
+.pr{display:block;font-weight:800;font-size:21px;letter-spacing:-.01em}
+.it h3{margin:2px 0 0;font-size:16px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.st{position:absolute;top:10px;left:10px;z-index:1;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--card);color:var(--ink)}
+.st.r{background:#fff4d6;color:#7a5200}
+li.sold .th img,li.sold .th svg{opacity:.4}li.sold .pr{text-decoration:line-through;color:var(--mute)}
+.ed{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
+.ed select{flex:1;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:0 10px;background:var(--card);font-size:14px}
+body:not(.edit) .ed,body.preview .ed{display:none}
+.empty{padding:48px 20px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.empty .btn{margin-top:16px}
+footer{max-width:1100px;margin:0 auto;padding:40px 16px 56px;color:var(--mute);font-size:15px}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.dh h2{font-size:19px;margin:0;font-weight:700}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);font-size:20px}
+.dbody{padding:18px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:var(--soft)}
+.gal>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;display:grid;place-items:center;color:var(--mute)}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gn{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mute);font-size:15px}
+.big{font-size:32px;font-weight:800;margin:16px 0 2px;letter-spacing:-.01em}
+.desc{white-space:pre-line;margin:10px 0 0}
+.acts{display:grid;gap:8px;margin-top:18px}
+.note{color:var(--mute);font-size:16px;margin:4px 0 0;overflow-wrap:anywhere}
+.note .cat{display:inline}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:700}
+label small{font-weight:400;color:var(--mute)}
+form input,form select,form textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+form textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.thumbs div,.up{position:relative;width:76px;height:76px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff}
+.up{display:grid;place-items:center;border:1px dashed var(--mute);font-size:14px;text-align:center;cursor:pointer;padding:4px}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.fa{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:#c62828;font-size:15px;margin:0}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:56px;padding:0 22px;font-size:18px}
+footer{padding-bottom:110px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:50;font-size:15px}
+#toast button{background:none;border:0;color:inherit;font-weight:800;text-decoration:underline;min-height:32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="in hero"><h1 id="nombre">Venta de Garage</h1><p class="sub" id="sub">Cosas de casa en buen estado. Escríbeme para reservar.</p><div class="hl" id="hl"></div><div class="wa"><span id="wa"></span><span class="upd" id="upd" hidden></span></div></div>
+</header>
+<main>
+  <div class="bar"><input type="search" id="q" placeholder="Buscar" aria-label="Buscar"><select id="sort" aria-label="Ordenar"><option value="new">Recientes</option><option value="lo">Precio ↑</option><option value="hi">Precio ↓</option></select></div>
+  <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <p class="count" id="count"></p>
+  <ul id="list" aria-live="polite"></ul>
+  <div id="msg"><div class="empty">Cargando…</div></div>
+</main>
+<footer id="foot"></footer>
+
+<dialog id="dView" aria-labelledby="vT"><div class="dh"><h2 id="vT"></h2><button class="x" data-close aria-label="Cerrar">×</button></div><div class="dbody" id="vB"></div></dialog>
+
+
+
+<a id="fab" class="btn p" target="_blank" rel="noopener" hidden></a>
+<div id="toast" role="status"><span id="tM"></span><button id="tU" type="button" hidden>Deshacer</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Muebles','Electrodomésticos','Cocina','Decoración','Electrónica','Dormitorio','Ropa','Niños','Libros','Jardín','Herramientas','Deporte','Otros'];
+const CC={'Muebles':'#ffd9b8','Electrodomésticos':'#cfe2ff','Cocina':'#ffd2cc','Decoración':'#efd6ff','Electrónica':'#c9eefc','Dormitorio':'#dcd8ff','Ropa':'#ffd6ea','Niños':'#fff0a8','Libros':'#eadfcd','Jardín':'#d5f0cc','Herramientas':'#ffe3b8','Deporte':'#c8f0e6','Otros':'#e6e6e6'};
+const cc=c=>'var(--soft)';
+const DEF={nombre:'Venta de Garage',intro:'Cosas de casa en buen estado. Escríbeme para reservar.',whatsapp:'',moneda:'S/'};
+let cfg={...DEF},items=[],cat='Todo',db=null,assets=null,editor=false,loaded=false,editing=null,photos=[],uploading=0,lastDel=null;
+const money=n=>(cfg.moneda||'S/')+' '+Number(n||0).toLocaleString('es',{maximumFractionDigits:2});
+const img=id=>'fotos/'+encodeURIComponent(id);
+const waNum=()=>String(cfg.whatsapp||'').replace(/\D/g,'');
+const waLink=t=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(t);
+const box='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>';
+const waIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3.2 4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.8-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4z"/></svg>';
+
+function toast(t,undo){$('#tM').textContent=t;$('#tU').hidden=!undo;$('#toast').style.display='flex';clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').style.display='none',undo?7000:3000)}
+
+function head(){
+  const n=cfg.nombre||DEF.nombre;document.title=n;$('#nombre').textContent=n;$('#foot').textContent=n;
+  $('#sub').textContent=cfg.intro||DEF.intro;
+  const fab=$('#fab');fab.hidden=!waNum();if(waNum()){fab.href=waLink('Hola, vi tu '+n+'.');fab.innerHTML=waIcon+' WhatsApp'}
+  $('#wa').innerHTML=waNum()?`<a class="btn p" href="${esc(waLink('Hola, vi tu Venta de Garage.'))}" target="_blank" rel="noopener">${waIcon} Escríbeme</a>`:'';
+}
+
+function render(){
+  const all=items,counts={};all.forEach(i=>counts[i.categoria]=(counts[i.categoria]||0)+1);
+  const ix=c=>{const k=CATS.indexOf(c);return k<0?99:k},cs=Object.keys(counts).sort((a,b)=>ix(a)-ix(b));
+  if(cat!=='Todo'&&!counts[cat])cat='Todo';
+  $('#chips').innerHTML=cs.length>1?['Todo',...cs].map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${c==='Todo'?'':`<span class="dot" style="background:${cc(c)}"></span>`}${esc(c)}</button>`).join(''):'';
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value,rk=i=>i.estado==='vendido'?2:i.estado==='reservado'?1:0;
+  const l=all.filter(i=>(cat==='Todo'||i.categoria===cat)&&(!q||(i.nombre+' '+(i.descripcion||'')+' '+i.categoria).toLowerCase().includes(q)))
+    .sort((a,b)=>rk(a)-rk(b)||(s==='lo'?a.precio-b.precio:s==='hi'?b.precio-a.precio:(b.creado||0)-(a.creado||0)));
+  const av=all.filter(i=>i.estado!=='vendido').length;
+  const ap=all.filter(i=>i.estado!=='vendido').map(i=>+i.precio||0);$('#hl').innerHTML=ap.length?`<span>${ap.length} ${ap.length===1?'cosa':'cosas'} a la venta</span><span>desde ${esc(money(Math.min(...ap)))}</span>`:'';
+  const last=Math.max(0,...all.map(i=>i.editado||i.creado||0));if(false)$('#upd').textContent='Lista actualizada el '+new Date(last).toLocaleDateString('es',{day:'numeric',month:'long'});
+  $('#count').textContent=all.length?`${av} disponible${av===1?'':'s'}`:'';
+  $('#list').innerHTML=l.map(i=>{const f=i.fotos||[];return `<li class="${i.estado==='vendido'?'sold':''}">
+    <button class="it" type="button" data-open="${esc(i.id)}"><span class="th">${i.estado!=='disponible'?`<span class="st ${i.estado==='reservado'?'r':''}">${i.estado==='vendido'?'Vendido':'Reservado'}</span>`:''}${f.length?`<img src="${img(f[0])}" alt="" loading="lazy">`:box}</span>
+    <span class="tx"><span class="pr">${esc(money(i.precio))}</span><h3>${esc(i.nombre)}</h3><span class="cat">${esc(i.categoria)}</span></span></button>
+    <div class="ed"><select data-st="${esc(i.id)}" aria-label="Estado de ${esc(i.nombre)}">${['disponible','reservado','vendido'].map(x=>`<option value="${x}" ${i.estado===x?'selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select><button class="btn sm" type="button" data-edit="${esc(i.id)}">Editar</button></div></li>`}).join('');
+  let m='';
+  if(!loaded)m='<div class="empty">Cargando…</div>';
+  else if(!db)m='<div class="empty"><b>No se pudo cargar la lista</b>Abre la página con tu sesión de Claude iniciada.</div>';
+  else if(!all.length)m=editor?'<div class="empty"><b>Tu lista está vacía</b>Sube lo primero que quieras vender: foto, nombre y precio.<br><button class="btn p" type="button" data-add>+ Añadir artículo</button></div>':'<div class="empty"><b>Pronto habrá cosas aquí</b>Vuelve en un rato.</div>';
+  else if(!l.length)m='<div class="empty">Nada coincide con tu búsqueda.</div>';
+  $('#msg').innerHTML=m;
+}
+
+function openView(id){
+  const i=items.find(x=>x.id===id);if(!i)return;
+  const f=i.fotos||[],msg=`Hola, me interesa "${i.nombre}" (${money(i.precio)}). ¿Sigue disponible?`;
+  $('#vT').textContent=i.nombre;
+  let a='';
+  if(i.estado==='vendido')a='<p class="note">Este artículo ya se vendió.</p>';
+  else{a=(waNum()?`<a class="btn p" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${waIcon} ${i.estado==='reservado'?'Preguntar si se libera':'Lo quiero'}</a>`:'')+`<button class="btn" type="button" id="cpy">Copiar mensaje</button><p class="note">${i.estado==='reservado'?'Está reservado ahora. ':''}${waNum()?'WhatsApp '+esc(cfg.whatsapp):'El vendedor aún no puso su contacto.'}</p>`}
+  $('#vB').innerHTML=`<div class="gal" id="gal" tabindex="0" aria-label="Fotos">${f.length?f.map((p,k)=>`<div><img src="${img(p)}" alt="${esc(i.nombre)}, foto ${k+1}"></div>`).join(''):`<div style="aspect-ratio:3/1">${box}</div>`}</div>
+    ${f.length>1?`<div class="gn"><button class="btn sm" type="button" data-g="-1">‹</button><span id="gi">1 / ${f.length}</span><button class="btn sm" type="button" data-g="1">›</button></div>`:''}
+    <p class="big">${esc(money(i.precio))}</p><p class="note"><span class="cat">${esc(i.categoria)}</span>${i.condicion?' · '+esc(i.condicion):''}${i.medidas?' · '+esc(i.medidas):''}</p>${i.descripcion?`<p class="desc">${esc(i.descripcion)}</p>`:''}<div class="acts">${a}</div>`;
+  const g=$('#gal');
+  if(f.length>1){const go=d=>{const k=Math.max(0,Math.min(f.length-1,Math.round(g.scrollLeft/g.clientWidth)+d));g.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+    g.onscroll=()=>$('#gi').textContent=(Math.round(g.scrollLeft/g.clientWidth)+1)+' / '+f.length;
+    $('#vB').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(+b.dataset.g));
+    g.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}}
+  const c=$('#cpy');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(msg);c.textContent='Copiado'}catch{c.textContent='No se pudo copiar'}};
+  $('#dView').showModal();
+}
+
+function thumbs(){
+  $('#thumbs').innerHTML=photos.map((p,k)=>`<div><img src="${img(p)}" alt="Foto ${k+1}"><button type="button" data-rm="${k}" aria-label="Quitar foto">×</button></div>`).join('')+(photos.length<6?`<label class="up">${uploading?'Subiendo…':'+ Foto'}<input type="file" id="iFile" accept="image/*" multiple></label>`:'');
+  const fi=$('#iFile');if(fi)fi.onchange=e=>addFiles([...e.target.files]);
+}
+async function shrink(file){
+  try{const bm=await createImageBitmap(file),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}
+  catch{return /^image\/(jpeg|png|webp|gif)$/.test(file.type)?file:null}
+}
+async function addFiles(fs){
+  const e=$('#upErr');e.hidden=true;
+  if(!assets){e.textContent='No se pueden subir fotos desde aquí.';e.hidden=false;return}
+  for(const f of fs.slice(0,6-photos.length)){uploading++;thumbs();
+    try{const b=await shrink(f);if(!b)throw{message:'usa JPG o PNG'};photos.push((await assets.upload(b)).id)}
+    catch(err){e.textContent='No se pudo subir una foto: '+(err?.message||'inténtalo otra vez');e.hidden=false}
+    uploading--;thumbs()}
+}
+function openEdit(id){
+  editing=id?items.find(x=>x.id===id):null;const i=editing||{};
+  $('#eT').textContent=editing?'Editar artículo':'Nuevo artículo';
+  const cs=[...CATS];if(i.categoria&&!cs.includes(i.categoria))cs.push(i.categoria);
+  $('#iCat').innerHTML=cs.map(c=>`<option ${c===(i.categoria||'Muebles')?'selected':''}>${esc(c)}</option>`).join('');
+  $('#iNombre').value=i.nombre||'';$('#iPrecio').value=i.precio??'';$('#iDesc').value=i.descripcion||'';$('#iEstado').value=i.estado||'disponible';
+  photos=[...(i.fotos||[])];$('#delBtn').hidden=!editing;$('#eErr').hidden=true;$('#upErr').hidden=true;thumbs();$('#dEdit').showModal();
+}
+async function save(e){
+  e.preventDefault();const er=$('#eErr');
+  if(uploading){er.textContent='Espera a que suban las fotos.';er.hidden=false;return}
+  const {id:_,...old}=editing||{};
+  const d={...old,nombre:$('#iNombre').value.trim(),precio:Math.max(0,+$('#iPrecio').value||0),categoria:$('#iCat').value,descripcion:$('#iDesc').value.trim(),estado:$('#iEstado').value,fotos:photos,creado:old.creado||Date.now(),editado:Date.now()};
+  const b=$('#saveBtn');b.disabled=true;
+  try{await (editing?db.doc('items/'+editing.id):db.collection('items').doc()).set(d);$('#dEdit').close();toast(editing?'Guardado':'Publicado')}
+  catch(err){er.textContent=err?.code==='quota_exceeded'?'Sin espacio: borra artículos vendidos.':'No se pudo guardar. Inténtalo de nuevo.';er.hidden=false}
+  b.disabled=false;
+}
+async function setSt(id,st){const i=items.find(x=>x.id===id);if(!i||i.estado===st)return;const {id:_,...d}=i;try{await db.doc('items/'+id).set({...d,estado:st,editado:Date.now()});toast('Marcado como '+st)}catch{toast('No se pudo cambiar');render()}}
+async function del(){const i=editing;if(!i)return;const {id,...d}=i;try{await db.doc('items/'+id).delete();lastDel={id,d};$('#dAsk').close();$('#dEdit').close();toast('Eliminado',true)}catch{toast('No se pudo eliminar')}}
+function openCfg(){$('#cNombre').value=cfg.nombre||'';$('#cIntro').value=cfg.intro||'';$('#cWa').value=cfg.whatsapp||'';$('#cMon').value=cfg.moneda||'';$('#cErr').hidden=true;$('#dCfg').showModal()}
+async function saveCfg(e){
+  e.preventDefault();const v=k=>$('#'+k).value.trim();
+  const d={...cfg,nombre:v('cNombre')||DEF.nombre,intro:v('cIntro')||DEF.intro,whatsapp:v('cWa'),moneda:v('cMon')||DEF.moneda};
+  try{await db.doc('config/tienda').set(d);$('#dCfg').close();toast('Datos guardados')}catch{$('#cErr').textContent='No se pudo guardar.';$('#cErr').hidden=false}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.open)openView(t.dataset.open);
+  else if(t.dataset.edit)openEdit(t.dataset.edit);
+  else if(t.dataset.cat){cat=t.dataset.cat;render()}
+  else if(t.hasAttribute('data-add'))openEdit();
+  else if(t.dataset.rm){photos.splice(+t.dataset.rm,1);thumbs()}
+  else if(t.hasAttribute('data-close'))t.closest('dialog').close();
+});
+document.addEventListener('change',e=>{if(e.target.dataset.st)setSt(e.target.dataset.st,e.target.value)});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#q').oninput=render;$('#sort').onchange=render;
+
+const DATA={
+ "config": {
+  "nombre": "Venta de Garage",
+  "intro": "Cosas de casa en buen estado. Escríbeme por WhatsApp para preguntar o reservar.",
+  "whatsapp": "+51 947 599 000",
+  "moneda": "S/",
+  "actualizado": "2026-12-14"
+ },
+ "items": [
+  {
+   "id": "sofa",
+   "nombre": "Sofá de 3 cuerpos",
+   "precio": 450,
+   "categoria": "Muebles",
+   "estado": "disponible",
+   "descripcion": "Tela gris, cojines incluidos. Artículo de ejemplo.",
+   "fotos": [
+    "sofa.svg"
+   ]
+  },
+  {
+   "id": "mesa",
+   "nombre": "Mesa de comedor de madera",
+   "precio": 300,
+   "categoria": "Muebles",
+   "estado": "disponible",
+   "descripcion": "Para 6 personas, sin sillas. Artículo de ejemplo.",
+   "fotos": [
+    "mesa.svg"
+   ]
+  },
+  {
+   "id": "micro",
+   "nombre": "Microondas 20 L",
+   "precio": 120,
+   "categoria": "Electrodomésticos",
+   "estado": "reservado",
+   "descripcion": "Funciona perfecto. Artículo de ejemplo.",
+   "fotos": [
+    "micro.svg"
+   ]
+  },
+  {
+   "id": "lampara",
+   "nombre": "Lámpara de pie",
+   "precio": 60,
+   "categoria": "Decoración",
+   "estado": "disponible",
+   "descripcion": "Luz cálida, 1,60 m de alto. Artículo de ejemplo.",
+   "fotos": [
+    "lampara.svg"
+   ]
+  },
+  {
+   "id": "bici",
+   "nombre": "Bicicleta aro 26",
+   "precio": 250,
+   "categoria": "Deporte",
+   "estado": "disponible",
+   "descripcion": "Cambios y frenos revisados. Artículo de ejemplo.",
+   "fotos": [
+    "bici.svg"
+   ]
+  },
+  {
+   "id": "planta",
+   "nombre": "Planta con maceta",
+   "precio": 35,
+   "categoria": "Jardín",
+   "estado": "disponible",
+   "descripcion": "Maceta de barro grande. Artículo de ejemplo.",
+   "fotos": [
+    "planta.svg"
+   ]
+  }
+ ]
+};
+cfg={...DEF,...DATA.config};items=DATA.items.map((i,k)=>({...i,creado:DATA.items.length-k}));db=true;loaded=true;
+head();render();
+if(cfg.actualizado){const [y,m,d]=cfg.actualizado.split('-').map(Number);$('#upd').hidden=false;$('#upd').textContent='Lista actualizada el '+new Date(y,m-1,d).toLocaleDateString('es',{day:'numeric',month:'long'})}
+}
+</script>
+</body>
+</html>
